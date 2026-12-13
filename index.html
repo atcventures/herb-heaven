@@ -4,14 +4,13 @@
 <style>
 /* Layout: full-bleed colour bands, one container width, Sunny (the mascot) lives on the page as a live face and a companion bubble. */
 :root{
+  color-scheme:light;
   --yellow:#FFD21F; --yellow-deep:#F2A900; --cream:#FFF6DA; --ink:#1F1A12; --forest:#1F4D3A; --mint:#1E9E5A; --lime:#C8E86A; --honey:#F2A900;
   --bg:#FFF6DA; --bg-2:#FFFFFF; --fg:#1F1A12; --fg-2:#5B5244; --line:rgba(31,26,18,.14);
   --card:#FFFFFF; --shadow:0 18px 50px -22px rgba(31,26,18,.35);
   --display:'Fraunces',Georgia,'Times New Roman',serif; --sans:'Figtree','Segoe UI',Arial,sans-serif;
   --r:22px; --gutter-l:max(16px,env(safe-area-inset-left,0px)); --gutter-r:max(16px,env(safe-area-inset-right,0px));
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17130D;--bg-2:#1F1A12;--fg:#FFF6DA;--fg-2:#C9BBA3;--line:rgba(255,246,218,.16);--card:#26201A;--shadow:0 18px 50px -22px rgba(0,0,0,.7);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#17130D;--bg-2:#1F1A12;--fg:#FFF6DA;--fg-2:#C9BBA3;--line:rgba(255,246,218,.16);--card:#26201A;--shadow:0 18px 50px -22px rgba(0,0,0,.7);color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -422,6 +421,175 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,246,218,.14);padding
 .reveal{opacity:1;transform:none;transition:opacity .7s,transform .7s}
 .reveal.pre{opacity:0;transform:translateY(24px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}.reveal.pre{opacity:1;transform:none}}
+
+/* ---------- lifestyle imagery ---------- */
+.ph{background:linear-gradient(135deg,#e9e2cf,#d9d0b8);display:block;width:100%;height:100%;object-fit:cover}
+.source{background:var(--bg-2)}
+.source .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.source .copy p.lead{font-size:18px;color:var(--fg-2);margin-top:16px;max-width:44ch;font-weight:500}
+.srcgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.srcgrid figure{margin:0;position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1/1;box-shadow:var(--shadow)}
+.srcgrid img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.srcgrid figure:hover img{transform:scale(1.05)}
+.srcgrid figcaption{position:absolute;left:12px;bottom:12px;background:var(--ink);color:var(--yellow);font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.srcgrid figure:nth-child(2){translate:0 28px}
+.srcgrid figure:nth-child(4){translate:0 28px}
+.source .facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.source .facts span{background:var(--bg);box-shadow:inset 0 0 0 2px var(--line);font-weight:800;font-size:13.5px;padding:9px 14px;border-radius:999px}
+@media (max-width:900px){.source .wrap{grid-template-columns:1fr}.srcgrid figure:nth-child(2),.srcgrid figure:nth-child(4){translate:0 0}}
+.dawn{position:relative;min-height:min(520px,70vw);display:grid;align-items:end;overflow:hidden;color:var(--cream)}
+.dawn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.dawn::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,26,18,0) 30%,rgba(31,26,18,.75) 100%)}
+.dawn .wrap{position:relative;z-index:1;padding-block:48px}
+.dawn h2{font-size:clamp(34px,5vw,64px);color:var(--cream);max-width:14ch}
+.dawn p{margin-top:12px;font-size:18px;max-width:46ch;color:#EADFC6;font-weight:500}
+.dawn .eyebrow{color:var(--yellow)}
+.people{background:var(--bg)}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.pgrid figure{margin:0;border-radius:24px;overflow:hidden;position:relative;aspect-ratio:4/5;box-shadow:var(--shadow);background:var(--card)}
+.pgrid img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pgrid figure:hover img{transform:scale(1.04)}
+.pgrid figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 18px;background:linear-gradient(180deg,rgba(31,26,18,0),rgba(31,26,18,.8));color:var(--cream)}
+.pgrid figcaption b{display:block;font-family:var(--display);font-size:22px}
+.pgrid figcaption small{font-weight:700;font-size:13px;color:#D7CDB6}
+@media (max-width:760px){.pgrid{grid-template-columns:1fr}.pgrid figure{aspect-ratio:4/3}}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:start}
+.faq .side{border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shadow);position:sticky;top:100px}
+.faq .side img{width:100%;height:100%;object-fit:cover}
+@media (max-width:900px){.faq .wrap{grid-template-columns:1fr}.faq .side{position:static;aspect-ratio:16/10}}
+.compare .cmphead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;margin-bottom:30px}
+.compare .cmphead .pic{border-radius:24px;overflow:hidden;aspect-ratio:16/10;box-shadow:var(--shadow)}
+.compare .cmphead .pic img{width:100%;height:100%;object-fit:cover}
+@media (max-width:900px){.compare .cmphead{grid-template-columns:1fr}}
+.pdp .info .wrap{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pdp .info .pic{border-radius:22px;overflow:hidden;aspect-ratio:1/1;box-shadow:var(--shadow)}
+.pdp .info .pic img{width:100%;height:100%;object-fit:cover}
+.pdp .info .pic figcaption{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-2);margin-top:8px}
+@media (max-width:900px){.pdp .info .wrap{grid-template-columns:1fr}}
+
+/* ---------- light premium pass: forest replaces black on every block, black stays for type and the Sunny mark ---------- */
+:root{--deep:#1F4D3A;--deep-2:#173D2E;--stone:#F3EDDD;--sand:#FBF5E4}
+body::before{background:var(--deep)}
+.announce{background:var(--sand);color:var(--deep);border-bottom:1px solid var(--line)}
+.announce i{background:var(--deep)}
+.btn{background:var(--deep);color:var(--cream);box-shadow:0 10px 24px -12px rgba(31,77,58,.6)}
+.btn.sun{background:var(--yellow);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 2px var(--deep)}
+.cartbtn{background:var(--deep);color:var(--cream)}
+.cartbtn b{background:var(--yellow);color:var(--ink)}
+.stage .tag{background:#fff;color:var(--ink);box-shadow:0 12px 30px -12px rgba(31,26,18,.35)}
+.stage .tag.t3{background:var(--deep);color:var(--cream)}
+.chip.on{background:var(--deep);color:var(--cream)}
+.pcard .badge{background:var(--deep);color:var(--cream)}
+.rs .art{background:radial-gradient(circle at 50% 45%,#7a3d08,#2a1606 72%)}
+.gl .art{background:radial-gradient(circle at 50% 45%,#4f8a1e,#163118 72%)}
+.day.lit{background:var(--deep);color:var(--yellow)}
+.msg .coin{background:var(--yellow)}
+.rcard.rise{background:#FFF1C2;color:var(--ink)}
+.rcard.rise .body p{color:#5B5244}
+.rcard.rise .price{color:var(--ink)}
+.rcard.rise .btn.sun{background:var(--deep);color:var(--cream)}
+.rcard.rise .eyebrow{color:#8A6A00!important}
+.rcard.glow{background:#E6F0D8;color:var(--ink)}
+.rcard.glow .body p{color:#4C5A45}
+.rcard.glow .price{color:var(--deep)}
+.rcard.glow .btn{background:var(--deep);color:var(--cream)}
+.rcard.glow .eyebrow{color:var(--deep)!important}
+.rcard img{background:var(--stone)}
+.cmp th.hh{background:var(--yellow)}
+.srcgrid figcaption{background:rgba(255,255,255,.92);color:var(--deep)}
+.pgrid figcaption{background:linear-gradient(180deg,rgba(23,61,46,0),rgba(23,61,46,.82))}
+.pgrid figcaption small{color:#D7E6DB}
+.dawn::after{background:linear-gradient(180deg,rgba(23,61,46,0) 30%,rgba(23,61,46,.7) 100%)}
+.rev .av{background:var(--yellow)}
+.promise li{background:rgba(255,255,255,.45)}
+footer{background:var(--deep);color:var(--cream)}
+footer .logo{color:var(--yellow)}
+footer .logo svg{color:var(--yellow);--face:var(--deep)}
+footer h4{color:#A9C4B3}
+footer .fine{border-top-color:rgba(255,246,218,.18);color:#A9C4B3}
+footer p{color:#D7E6DB!important}
+.stickybuy{background:#fff;color:var(--ink);box-shadow:0 -14px 40px -20px rgba(31,26,18,.35)}
+.stickybuy .price{color:var(--ink)}
+.stickybuy small{color:var(--fg-2)}
+.stickybuy .btn.sun{background:var(--deep);color:var(--cream)}
+.opt.on{box-shadow:inset 0 0 0 3px var(--deep);background:color-mix(in srgb,var(--yellow) 18%,var(--card))}
+.opt.on .rad{box-shadow:inset 0 0 0 7px var(--deep)}
+.ci .q button{background:var(--card)}
+.upsell button{background:var(--deep);color:var(--cream)}
+.toast{background:var(--deep);color:var(--cream)}
+.gmsg.me{background:var(--deep);color:var(--cream)}
+.gcard .row button{background:var(--deep);color:var(--cream)}
+.guide .gh button{background:var(--deep);color:var(--cream)}
+.exit .ctas .btn{background:var(--deep);color:var(--cream)}
+.burst .inner b{color:var(--deep)}
+.feature{background:var(--deep)}
+.source{background:#fff}
+.compare{background:var(--sand)}
+.squad{background:#fff}
+.mood{background:#fff}
+.pdp .info{background:var(--sand)}
+.products,.ritual,.reviews,.people,.faq{background:var(--bg)}
+.hero .ctas .btn.lg:first-child{background:var(--deep);color:var(--cream)}
+.hero .ctas .btn.ghost{box-shadow:inset 0 0 0 2px var(--ink)}
+.scrim{background:rgba(23,61,46,.45)}
+
+/* ---------- CRO layer ---------- */
+.outcome{margin-top:14px;font-family:var(--display);font-size:clamp(20px,2vw,24px);font-weight:700;line-height:1.25;color:var(--deep);font-variation-settings:'SOFT' 100,'opsz' 72}
+.batch{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:inset 0 0 0 2px var(--line)}
+.batch .dot{width:12px;height:12px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(30,158,90,.5);animation:pulse 1.6s infinite}
+.batch b{display:block;font-size:14px}
+.batch small{font-weight:700;color:var(--fg-2);font-size:12.5px}
+.batch .cd{font-family:var(--display);font-weight:800;font-size:18px;color:var(--deep);font-variant-numeric:tabular-nums;white-space:nowrap}
+.perday{margin-top:10px;font-size:14px;font-weight:700;color:var(--fg-2)}
+.perday b{color:var(--deep)}
+.startday{margin-top:18px}
+.startday .lab{font-size:12.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-2);margin-bottom:8px}
+.startday .days7{display:flex;gap:6px;flex-wrap:wrap}
+.startday button{padding:9px 12px;border-radius:999px;font-weight:800;font-size:13px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);transition:all .15s}
+.startday button.on{background:var(--deep);color:var(--cream);box-shadow:none}
+.startday .note{margin-top:8px;font-size:13.5px;font-weight:600;color:var(--fg-2)}
+.stack{margin-top:20px;background:var(--sand);border-radius:20px;padding:18px;box-shadow:inset 0 0 0 2px var(--line)}
+.stack h4{font-family:var(--sans);font-size:12.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-2);margin:0 0 10px}
+.stack ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.stack li{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;font-weight:600;align-items:center}
+.stack li span:last-child{font-weight:800;white-space:nowrap;color:var(--fg-2)}
+.stack li.inc span:last-child{color:var(--mint)}
+.stack .tot{margin-top:12px;padding-top:12px;border-top:2px dashed var(--line);display:flex;justify-content:space-between;align-items:baseline;font-weight:900}
+.stack .tot s{color:var(--fg-2);font-weight:700;margin-right:8px}
+.stack .tot .price{font-size:26px;color:var(--deep)}
+.guar{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--yellow);border-radius:20px;padding:14px 16px}
+.guar svg{width:64px;height:64px}
+.guar b{display:block;font-family:var(--display);font-size:19px}
+.guar p{font-size:13.5px;font-weight:600;color:#3E3410;margin-top:2px}
+.mornings{background:var(--deep);color:var(--cream)}
+.mornings .eyebrow{color:var(--lime)}
+.mornings h2{color:var(--cream)}
+.mornings .lead{margin-top:14px;font-size:18px;color:#D7E6DB;max-width:52ch;font-weight:500}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.mgrid div{background:rgba(255,246,218,.08);border:1px solid rgba(255,246,218,.16);border-radius:20px;padding:18px}
+.mgrid small{display:block;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin-bottom:8px}
+.mgrid b{display:block;font-family:var(--display);font-size:22px;margin-bottom:6px}
+.mgrid p{font-size:14.5px;color:#D7E6DB;font-weight:500}
+@media (max-width:900px){.mgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:520px){.mgrid{grid-template-columns:1fr}}
+.cost{background:var(--sand)}
+.cost .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.cost .pic{border-radius:28px;overflow:hidden;aspect-ratio:1/1;box-shadow:var(--shadow)}
+.cost .pic img{width:100%;height:100%;object-fit:cover}
+.cost .lead{margin-top:14px;font-size:18px;color:var(--fg-2);font-weight:500;max-width:46ch}
+.cost ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.cost li{display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:15.5px}
+.cost li i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--deep);color:var(--cream);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:13px;margin-top:2px}
+@media (max-width:900px){.cost .wrap{grid-template-columns:1fr}}
+.objections .list{max-width:760px;margin-top:24px}
+.finalcta{background:var(--yellow);color:var(--ink);text-align:center}
+.finalcta .wrap{display:grid;justify-items:center;gap:16px}
+.finalcta svg{width:120px;height:120px}
+.finalcta h2{max-width:18ch}
+.finalcta p{max-width:48ch;font-weight:600;color:#3E3410}
+.finalcta .btn{min-width:260px}
+.stickybuy .cd{font-size:11px;color:var(--mint);font-weight:900;letter-spacing:.06em}
 </style>
 
 <svg class="hidden-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -471,7 +639,46 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,246,218,.14);padding
 <path d="M54.2 11.3 Q60.0 6.0 65.8 11.3 Q71.6 16.5 79.3 14.9 Q87.0 13.2 89.4 20.7 Q91.8 28.2 99.3 30.6 Q106.8 33.0 105.1 40.7 Q103.5 48.4 108.7 54.2 Q114.0 60.0 108.7 65.8 Q103.5 71.6 105.1 79.3 Q106.8 87.0 99.3 89.4 Q91.8 91.8 89.4 99.3 Q87.0 106.8 79.3 105.1 Q71.6 103.5 65.8 108.7 Q60.0 114.0 54.2 108.7 Q48.4 103.5 40.7 105.1 Q33.0 106.8 30.6 99.3 Q28.2 91.8 20.7 89.4 Q13.2 87.0 14.9 79.3 Q16.5 71.6 11.3 65.8 Q6.0 60.0 11.3 54.2 Q16.5 48.4 14.9 40.7 Q13.2 33.0 20.7 30.6 Q28.2 28.2 30.6 20.7 Q33.0 13.2 40.7 14.9 Q48.4 16.5 54.2 11.3 Z" fill="none" stroke="#1F1A12" stroke-width="5" stroke-linejoin="round"/><g transform="translate(0 2)"><g fill="none" stroke="#1F1A12" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 60 V36 M32 55 C32 44 49 44 49 55 V60"/><path d="M71 60 V36 M71 55 C71 44 88 44 88 55 V60"/></g><ellipse cx="30" cy="74" rx="7.5" ry="4.5" fill="#FF4F6D" opacity=".75"/><ellipse cx="90" cy="74" rx="7.5" ry="4.5" fill="#FF4F6D" opacity=".75"/><path d="M36 74 Q60 98 84 74" fill="none" stroke="#1F1A12" stroke-width="7.5" stroke-linecap="round"/><path d="M64 86 Q74 104 84 90 Q82 82 76 80 Z" fill="#FF4F6D" stroke="#1F1A12" stroke-width="3" stroke-linejoin="round"/><path d="M72 86 Q75 92 77 96" stroke="#1F1A12" stroke-width="2" stroke-linecap="round" fill="none" opacity=".5"/></g></g><path transform="translate(106 18) scale(0.8)" d="M0 -10 C1.5 -2.5 2.5 -1.5 10 0 C2.5 1.5 1.5 2.5 0 10 C-1.5 2.5 -2.5 1.5 -10 0 C-2.5 -1.5 -1.5 -2.5 0 -10 Z" fill="#FFF6DA" stroke="#1F1A12" stroke-width="2.75" stroke-linejoin="round"/><path transform="translate(116 40) scale(0.5)" d="M0 -10 C1.5 -2.5 2.5 -1.5 10 0 C2.5 1.5 1.5 2.5 0 10 C-1.5 2.5 -2.5 1.5 -10 0 C-2.5 -1.5 -1.5 -2.5 0 -10 Z" fill="#FFF6DA" stroke="#1F1A12" stroke-width="4.40" stroke-linejoin="round"/></symbol>
 <symbol id="mark" viewBox="2 2 116 116"><path d="M54.2 11.3 Q60.0 6.0 65.8 11.3 Q71.6 16.5 79.3 14.9 Q87.0 13.2 89.4 20.7 Q91.8 28.2 99.3 30.6 Q106.8 33.0 105.1 40.7 Q103.5 48.4 108.7 54.2 Q114.0 60.0 108.7 65.8 Q103.5 71.6 105.1 79.3 Q106.8 87.0 99.3 89.4 Q91.8 91.8 89.4 99.3 Q87.0 106.8 79.3 105.1 Q71.6 103.5 65.8 108.7 Q60.0 114.0 54.2 108.7 Q48.4 103.5 40.7 105.1 Q33.0 106.8 30.6 99.3 Q28.2 91.8 20.7 89.4 Q13.2 87.0 14.9 79.3 Q16.5 71.6 11.3 65.8 Q6.0 60.0 11.3 54.2 Q16.5 48.4 14.9 40.7 Q13.2 33.0 20.7 30.6 Q28.2 28.2 30.6 20.7 Q33.0 13.2 40.7 14.9 Q48.4 16.5 54.2 11.3 Z" fill="currentColor"/><g stroke="var(--face,#FFD21F)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.4"><path d="M33 58 V35 M33 53 C33 42 51 42 51 53 V58"/><path d="M69 58 V35 M69 53 C69 42 87 42 87 53 V58"/><path d="M35 73 Q60 96 85 73"/></g></symbol>
     <!-- Ingredient icons -->
-    <symbol id="i-garlic" viewBox="0 0 64 64">
+    <symbol id="i-lemon" viewBox="0 0 64 64">
+      <path d="M12 34 C12 22 22 14 34 14 C40 14 44 12 48 10 C50 14 50 18 48 22 C52 26 54 30 54 36 C54 46 44 54 32 54 C20 54 12 46 12 34 Z" fill="#FFE56B" stroke="#1F1A12" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M22 34 C22 28 27 24 32 24" fill="none" stroke="#FFF6DA" stroke-width="4" stroke-linecap="round"/>
+      <path d="M44 16 C46 12 50 10 52 10" fill="none" stroke="#1F1A12" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+<symbol id="i-turmeric" viewBox="0 0 64 64">
+      <path d="M8 36 C6 28 14 24 20 28 C18 20 26 14 32 20 C36 12 48 14 46 24 C56 26 56 40 46 42 C46 50 34 52 30 46 C24 54 10 50 8 36 Z" fill="#E8921A" stroke="#1F1A12" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M30 28 C36 30 40 36 38 42" fill="none" stroke="#FFD21F" stroke-width="4" stroke-linecap="round"/>
+      <path d="M16 36 L20 34 M40 24 L44 22" stroke="#1F1A12" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+<symbol id="i-pepper" viewBox="0 0 64 64">
+      <circle cx="24" cy="38" r="12" fill="#3B2F23" stroke="#1F1A12" stroke-width="3.5"/>
+      <circle cx="42" cy="26" r="10" fill="#3B2F23" stroke="#1F1A12" stroke-width="3.5"/>
+      <circle cx="44" cy="46" r="8" fill="#3B2F23" stroke="#1F1A12" stroke-width="3.5"/>
+      <path d="M18 34 C18 31 20 29 23 29 M38 22 C38 20 40 19 42 19" fill="none" stroke="#FFF6DA" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+<symbol id="i-amla" viewBox="0 0 64 64">
+      <circle cx="32" cy="36" r="20" fill="#9CCB3B" stroke="#1F1A12" stroke-width="3.5"/>
+      <path d="M32 16 C30 28 30 44 32 56 M20 22 C26 30 26 44 22 52 M44 22 C38 30 38 44 42 52" fill="none" stroke="#1F1A12" stroke-width="2.2" opacity=".7"/>
+      <path d="M32 16 C32 11 34 8 36 6" fill="none" stroke="#1F1A12" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M36 11 C40 6 46 6 48 8 C46 13 40 14 36 11 Z" fill="#2E5E2A" stroke="#1F1A12" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+<symbol id="i-cucumber" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="22" fill="#CFE88A" stroke="#1F1A12" stroke-width="3.5"/>
+      <circle cx="32" cy="32" r="22" fill="none" stroke="#4F8F3A" stroke-width="5"/>
+      <circle cx="32" cy="32" r="10" fill="#EAF5C4" stroke="#8CBF4A" stroke-width="2.5"/>
+      <path d="M32 22 L32 42 M22 32 L42 32 M25 25 L39 39 M39 25 L25 39" stroke="#8CBF4A" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+<symbol id="i-mint" viewBox="0 0 64 64">
+      <path d="M32 58 C32 44 32 30 32 18" fill="none" stroke="#1F1A12" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M32 30 C20 32 12 24 14 12 C26 10 34 18 32 30 Z" fill="#2E9E5A" stroke="#1F1A12" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M32 30 C44 32 52 24 50 12 C38 10 30 18 32 30 Z" fill="#2E9E5A" stroke="#1F1A12" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M32 46 C24 48 16 44 14 34 C24 32 32 36 32 46 Z" fill="#45B36B" stroke="#1F1A12" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M32 46 C40 48 48 44 50 34 C40 32 32 36 32 46 Z" fill="#45B36B" stroke="#1F1A12" stroke-width="3.5" stroke-linejoin="round"/>
+    </symbol>
+<symbol id="i-curry" viewBox="0 0 64 64">
+      <path d="M10 52 C20 40 34 24 54 10" fill="none" stroke="#1F1A12" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M20 42 C14 36 16 26 24 24 C30 30 28 40 20 42 Z M30 32 C24 26 26 16 34 14 C40 20 38 30 30 32 Z M28 44 C30 36 40 32 46 38 C42 46 32 48 28 44 Z M40 30 C42 22 52 18 56 24 C52 32 42 34 40 30 Z" fill="#2E5E2A" stroke="#1F1A12" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+<symbol id="i-garlic" viewBox="0 0 64 64">
       <path d="M32 6 C34 14 38 16 44 22 C54 30 54 46 46 52 C40 57 24 57 18 52 C10 46 10 30 20 22 C26 16 30 14 32 6 Z" fill="#FFF6DA" stroke="#1F1A12" stroke-width="3.5" stroke-linejoin="round"/>
       <path d="M32 18 C26 28 26 44 32 55 M32 18 C38 28 38 44 32 55" fill="none" stroke="#1F1A12" stroke-width="2.5"/>
     </symbol>
@@ -614,6 +821,23 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,246,218,.14);padding
   </div>
 </section>
 
+<section class="source band" id="source">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">Where it comes from</p>
+      <h2>We know the field every spoon came from.</h2>
+      <p class="lead">Garlic and ginger from Punjab farms we visit ourselves. Raw honey straight from the hive, never heated. Amla picked ripe, not shipped green. If we would not put it in our own kitchen, it does not go in the bottle.</p>
+      <div class="facts"><span>Punjab-grown garlic + ginger</span><span>Raw, unheated honey</span><span>No concentrates</span><span>Blended fresh every week</span></div>
+    </div>
+    <div class="srcgrid">
+      <figure><img src="ls_garlic.webp" alt="Freshly pulled garlic in a farmer's hands" width="1200" height="1200"><figcaption>Garlic</figcaption></figure>
+      <figure><img src="ls_ginger.webp" alt="Fresh ginger just dug from the soil" width="1200" height="1200"><figcaption>Ginger</figcaption></figure>
+      <figure><img src="ls_honey.webp" alt="Honeycomb dripping with raw honey" width="1200" height="1200"><figcaption>Raw honey</figcaption></figure>
+      <figure><img src="ls_amla.webp" alt="Amla fruit on the branch" width="1200" height="1200"><figcaption>Amla</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="feature band" id="why">
   <div class="wrap">
     <div class="art">
@@ -638,6 +862,15 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,246,218,.14);padding
   </div>
 </section>
 
+<section class="dawn" id="dawn">
+  <img src="ls_fields.webp" alt="Sunrise over a misty green valley" width="1600" height="1600">
+  <div class="wrap">
+    <p class="eyebrow">Mornings</p>
+    <h2>Every good day starts at sunrise.</h2>
+    <p>Our rituals are built around the first ten minutes of the day, when a small habit is easiest to keep. Seven mornings is all it takes.</p>
+  </div>
+</section>
+
 <section class="ritual band" id="ritual">
   <div class="wrap">
     <div class="intro">
@@ -659,19 +892,19 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,246,218,.14);padding
       <article class="rcard rise">
         <img src="hero_risebox.webp" alt="RISE box" width="1200" height="1200">
         <div class="body">
-          <p class="eyebrow" style="color:var(--yellow)">Ginger shot ritual</p>
+          <p class="eyebrow">Ginger shot ritual</p>
           <h3>RISE</h3>
           <p>Ginger, lemon, turmeric and black pepper. Strong, warm and bright. For mornings that need a push.</p>
-          <div class="row"><div class="price">Rs 1,999 <span style="font-size:14px;font-family:var(--sans);font-weight:700;color:#A89E88">7 shots</span></div><a class="btn sun" href="#rise" data-nav="rise">Start RISE</a></div>
+          <div class="row"><div class="price">Rs 1,999 <span style="font-size:14px;font-family:var(--sans);font-weight:700;color:var(--fg-2)">7 shots</span></div><a class="btn sun" href="#rise" data-nav="rise">Start RISE</a></div>
         </div>
       </article>
       <article class="rcard glow">
         <img src="hero_glowbox.webp" alt="GLOW box" width="1200" height="1200">
         <div class="body">
-          <p class="eyebrow" style="color:var(--lime)">Amla shot ritual</p>
+          <p class="eyebrow">Amla shot ritual</p>
           <h3>GLOW</h3>
           <p>Amla, cucumber, lemon, mint, curry leaf and ginger. Cool, green and fresh. For skin, hair and a calm stomach.</p>
-          <div class="row"><div class="price">Rs 1,999 <span style="font-size:14px;font-family:var(--sans);font-weight:700;color:#9FB8A6">7 shots</span></div><a class="btn" href="#glow" data-nav="glow">Start GLOW</a></div>
+          <div class="row"><div class="price">Rs 1,999 <span style="font-size:14px;font-family:var(--sans);font-weight:700;color:var(--fg-2)">7 shots</span></div><a class="btn" href="#glow" data-nav="glow">Start GLOW</a></div>
         </div>
       </article>
     </div>
@@ -680,8 +913,10 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,246,218,.14);padding
 
 <section class="compare band">
   <div class="wrap">
-    <p class="eyebrow">Why people switch</p>
-    <h2>Fresh beats factory.</h2>
+    <div class="cmphead">
+      <div><p class="eyebrow">Why people switch</p><h2>Fresh beats factory.</h2><p style="margin-top:14px;color:var(--fg-2);font-weight:500;font-size:17px;max-width:44ch">Every bottle is blended in our own small kitchen the same week it ships. No warehouse months, no preservatives to survive them.</p></div>
+      <div class="pic"><img src="ls_kitchen.webp" alt="Fresh ingredients being prepared in a small kitchen" width="1600" height="1600"></div>
+    </div>
     <div class="cmp"><div class="cmpwrap"><table>
       <thead><tr><th>What matters</th><th class="hh">Herb Heaven</th><th>Imported syrups</th><th>Home-made</th></tr></thead>
       <tbody>
@@ -702,6 +937,18 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,246,218,.14);padding
     <h2>One sun. Eight moods. Tap them.</h2>
     <p style="max-width:52ch;color:var(--fg-2);font-weight:600;margin-top:14px">Sunny is on every bottle and every box. He is the face you make when something is good for you and tastes good too.</p>
     <div class="row" id="squadrow"></div>
+  </div>
+</section>
+
+<section class="people band" id="people">
+  <div class="wrap">
+    <p class="eyebrow">Morning people</p>
+    <h2>Small habit. Better days.</h2>
+    <div class="pgrid">
+      <figure><img src="ls_kitchenwoman.webp" alt="A woman with a glass of warm water by a sunny kitchen window" width="1200" height="1200"><figcaption><b>Before breakfast</b><small>One spoon in warm water, thirty seconds, done.</small></figcaption></figure>
+      <figure><img src="ls_rooftop.webp" alt="A man stretching on a rooftop at sunrise" width="1200" height="1200"><figcaption><b>Day 3 of RISE</b><small>The morning you stop needing the second cup of tea.</small></figcaption></figure>
+      <figure><img src="ls_family.webp" alt="A family laughing at the breakfast table" width="1200" height="1200"><figcaption><b>The whole house</b><small>Most of our customers order for two, then for everyone.</small></figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -732,6 +979,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,246,218,.14);padding
 
 <section class="faq band" id="faq">
   <div class="wrap">
+    <div>
     <p class="eyebrow">Questions</p>
     <h2>Ask Sunny.</h2>
     <div class="list">
@@ -742,6 +990,8 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,246,218,.14);padding
       <details><summary>How is it delivered and how do I pay?</summary><p>We ship across Pakistan by courier, usually within 2 to 4 days, and delivery is free. You pay the rider in cash when the parcel arrives.</p></details>
       <details><summary>What if my bottle arrives damaged?</summary><p>Message us a photo within 48 hours of delivery and we send a free replacement. We do not take returns for change of mind, which keeps every bottle you receive untouched and fresh.</p></details>
     </div>
+  </div>
+    <div class="side"><img src="ls_fresh.webp" alt="Cucumber, lemon and mint on a wooden table" width="1200" height="1200"></div>
   </div>
 </section>
 </main>
@@ -759,9 +1009,13 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,246,218,.14);padding
         <p class="eyebrow" id="pd-eyebrow">Daily wellness blend</p>
         <h1 id="pd-title">Vessel Clean</h1>
         <p class="sub" id="pd-sub"></p>
+        <p class="outcome" id="pd-outcome"></p>
         <div class="rating"><span class="stars">★★★★★</span><span id="pd-rating">4.9 · verified buyers</span></div>
+        <div class="batch"><span class="dot"></span><div><b id="batch-title">This week's batch closes in <span class="cd" id="batch-cd">--</span></b><small id="batch-sub">Blended fresh Friday, at your door by the weekend. Order after the cut-off and you wait for next week's batch.</small></div></div>
         <div class="pricebox"><span class="price" id="pd-price">Rs 1,799</span><span class="was" id="pd-was"></span><span class="save" id="pd-save"></span></div>
         <div class="opts" id="pd-opts"></div>
+        <p class="perday" id="pd-perday"></p>
+        <div class="startday"><div class="lab">Pick your Day 1</div><div class="days7" id="startdays"></div><div class="note" id="startnote">Choose the morning you start. We will note it on your parcel.</div></div>
         <div class="actions">
           <button class="btn lg" id="pd-add">Add to cart</button>
           <button class="btn lg sun" id="pd-buy">Buy now · cash on delivery</button>
@@ -771,28 +1025,52 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,246,218,.14);padding
           <div><svg><use href="#p-bolt"/></svg>Free delivery 2–4 days</div>
           <div><svg><use href="#p-heart"/></svg>48h free replacement</div>
         </div>
+        <div class="stack"><h4>Everything in the box</h4><ul id="pd-stack"></ul><div class="tot"><span>Total value</span><span><s id="stack-was"></s><span class="price" id="stack-price"></span></span></div></div>
+        <div class="guar"><svg><use href="#sunny-love"/></svg><div><b>Zero-risk promise</b><p>You pay nothing until the parcel is in your hands. Arrived damaged? Photo within 48 hours, free replacement, no questions. If it is not the easiest health habit you have ever kept, Sunny wants to hear why.</p></div></div>
         <div class="sunnysays"><svg class="mini live" id="pd-face" viewBox="-14 -14 148 148" aria-hidden="true"></svg><div class="bubble" id="pd-says"></div></div>
       </div>
     </div>
   </div>
+  <section class="mornings band"><div class="wrap">
+    <p class="eyebrow">What changes</p>
+    <h2 id="m-title">Your next 30 mornings.</h2>
+    <p class="lead" id="m-lead"></p>
+    <div class="mgrid" id="m-grid"></div>
+  </div></section>
   <div class="info"><div class="wrap">
     <div><h3>What's inside</h3><ul id="pd-ings"></ul></div>
     <div><h3>How to enjoy</h3><ol id="pd-how"></ol></div>
     <div><h3>Good to know</h3><p id="pd-know" style="color:var(--fg-2)"></p><p style="margin-top:14px;font-weight:800">herbheaven.health</p></div>
+    <figure class="pic" style="margin:0"><img id="pd-pic" src="ls_garlic.webp" alt="" width="1200" height="1200"><figcaption id="pd-piccap">From Punjab farms</figcaption></figure>
   </div></div>
+  <section class="cost band"><div class="wrap">
+    <div class="pic"><img id="cost-pic" src="ls_kitchenwoman.webp" alt="" width="1200" height="1200"></div>
+    <div><p class="eyebrow">The honest maths</p><h2 id="cost-title">What waiting costs.</h2><p class="lead" id="cost-lead"></p><ul id="cost-list"></ul><div class="ctas" style="margin-top:24px"><button class="btn lg" id="cost-cta">Start my Day 1</button></div></div>
+  </div></section>
   <section class="reviews band"><div class="wrap">
     <div class="head"><div><p class="eyebrow">Reviews</p><h2 id="pd-revtitle">What customers say</h2></div></div>
     <div class="rgrid" id="pd-rgrid"></div>
   </div></section>
+  <section class="objections band" style="background:var(--bg-2)"><div class="wrap">
+    <p class="eyebrow">Before you decide</p><h2>The questions everyone asks first.</h2>
+    <div class="list" id="obj-list"></div>
+  </div></section>
+  <section class="finalcta band"><div class="wrap">
+    <svg><use href="#sunny-energy"/></svg>
+    <h2 id="final-title">Seven mornings from now, you will know.</h2>
+    <p id="final-lead">Order tonight, pay the rider, and Day 1 starts when the doorbell rings. The only thing you risk is another week of the same mornings.</p>
+    <button class="btn lg" id="final-cta">Start my Day 1 · cash on delivery</button>
+    <small style="font-weight:800;color:#5A4A12" id="final-cd"></small>
+  </div></section>
 </section>
 
-<div class="stickybuy" id="stickybuy"><div><span class="price" id="sb-price">Rs 1,799</span><small id="sb-name">Vessel Clean · cash on delivery</small></div><button class="btn sun" id="sb-add">Add to cart</button></div>
+<div class="stickybuy" id="stickybuy"><div><span class="price" id="sb-price">Rs 1,799</span><small id="sb-name">Vessel Clean · cash on delivery</small><span class="cd" id="sb-cd"></span></div><button class="btn sun" id="sb-add">Add to cart</button></div>
 
 <footer>
   <div class="wrap">
     <div>
       <a class="logo" href="#home" data-nav="home"><svg><use href="#mark"/></svg>herb heaven</a>
-      <p style="margin-top:14px;max-width:34ch;color:#C9BBA3;font-weight:500">Honest wellness blends, made fresh in Pakistan. Healthy inside, happy outside.</p>
+      <p style="margin-top:14px;max-width:34ch;font-weight:500">Honest wellness blends, made fresh in Pakistan. Healthy inside, happy outside.</p>
       <p style="margin-top:14px;font-weight:800;color:var(--yellow)">herbheaven.health</p>
     </div>
     <div><h4>Shop</h4><a href="#vessel-clean" data-nav="vessel-clean">Vessel Clean</a><a href="#rise" data-nav="rise">RISE ginger shots</a><a href="#glow" data-nav="glow">GLOW amla shots</a></div>
@@ -885,11 +1163,11 @@ requestAnimationFrame(tick);
 
 /* rays behind the hero sun */
 (function(){const r=$('#rays'); if(!r) return; let s='';
-  for(let i=0;i<48;i++){const a=i*7.5, L=i%2?16:26; s+=`<line x1="100" y1="${8}" x2="100" y2="${8+L}" stroke="#1F1A12" stroke-opacity=".16" stroke-width="2.6" stroke-linecap="round" transform="rotate(${a} 100 100)"/>`;}
+  for(let i=0;i<48;i++){const a=i*7.5, L=i%2?16:26; s+=`<line x1="100" y1="${8}" x2="100" y2="${8+L}" stroke="#1F4D3A" stroke-opacity=".22" stroke-width="2.6" stroke-linecap="round" transform="rotate(${a} 100 100)"/>`;}
   r.innerHTML=s;})();
 
-const big=buildLive($('#bigsun')); trackable(big,7);
-const moodsun=buildLive($('#moodsun')); trackable(moodsun,6);
+const big=buildLive($('#bigsun'),{body:'#1F4D3A'}); trackable(big,7);
+const moodsun=buildLive($('#moodsun'),{body:'#1F4D3A'}); trackable(moodsun,6);
 const replyface=buildLive($('#replyface'));
 const buddy=buildLive($('#buddyface')); trackable(buddy,5);
 function wobble(el,cls='spin'){el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls); setTimeout(()=>el.classList.remove(cls),950);}
@@ -917,25 +1195,25 @@ $$('.ingr>div').forEach(d=>d.addEventListener('click',()=>{
 const isRender=s=>/^(vc|vcs|rise|glow|risebox|glowbox)\.webp$/.test(s);
 /* ---------- data ---------- */
 const P={
-  vc:{name:'Vessel Clean',eyebrow:'Daily wellness blend',hash:'vessel-clean',price:1799,was:2999,img:['hero_vc.webp','vc_inside.webp','vc_why.webp','vc_how.webp','vc_journey.webp','vc_trust.webp','vc_who.webp','vc_compare.webp','vc.webp'],mood:'yum',
+  vc:{name:'Vessel Clean',eyebrow:'Daily wellness blend',hash:'vessel-clean',price:1799,was:2999,img:['hero_vc.webp','lp_vc_counter.webp','lp_vc_pour.webp','vc_inside.webp','vc_why.webp','vc_how.webp','vc_journey.webp','vc_trust.webp','vc_who.webp','vc_compare.webp','vc.webp'],mood:'yum',
     sub:'Garlic, ginger, raw honey and apple cider vinegar, blended fresh. One tablespoon in warm water every morning.',
     says:'This is where most people start. Warm, tangy, and no bitter face. Give it two weeks and tell me how your mornings feel.',
     opts:[{n:'1 bottle',s:'30 servings · one month',q:1,p:1799},{n:'2 bottles',s:'Two months · never run out',q:2,p:3399,was:3598,best:true},{n:'3 bottles',s:'For the whole family',q:3,p:4899,was:5397}],
     ings:[['i-garlic','Garlic','Heart + immunity'],['i-ginger','Ginger','Digestion + immunity'],['i-honey','Raw honey','Natural energy'],['i-apple','Apple cider vinegar','Digestion']],
     how:['Shake the bottle well.','Mix 1 tablespoon in a glass of lukewarm water for best results.','Keep in a cold place, like the fridge.'],
     know:'Contains honey (natural sugar). If you are pregnant, diabetic, or take blood-thinning or other regular medicine, please ask your doctor before use.'},
-  rise:{name:'RISE',eyebrow:'7-day ginger shot ritual',hash:'rise',price:1999,was:null,img:['hero_rise.webp','hero_risebox.webp','rs_inside.webp','rs_ritual.webp','rs_how.webp','rs_who.webp','rise.webp'],mood:'energy',
+  rise:{name:'RISE',eyebrow:'7-day ginger shot ritual',hash:'rise',price:1999,was:null,img:['hero_rise.webp','lp_rise_hand.webp','lp_rise_counter.webp','hero_risebox.webp','rs_inside.webp','rs_ritual.webp','rs_how.webp','rs_who.webp','rise.webp'],mood:'energy',
     sub:'Seven morning shots of ginger, lemon, turmeric and black pepper. One box, one week, one new habit.',
     says:'Strong taste, strong start. Drink it in one go, then lift the bottle. I left you a note under every single one.',
     opts:[{n:'1 box · 7 shots',s:'One week',q:1,p:1999},{n:'2 boxes · 14 shots',s:'Two weeks · the habit sticks',q:2,p:3699,was:3998,best:true},{n:'RISE + GLOW',s:'One of each · alternate mornings',q:1,p:3699,was:3998,combo:'glow'}],
-    ings:[['i-ginger','Ginger','Warm + waking'],['#F6E27A','Lemon','Fresh + bright'],['#E8921A','Turmeric','Golden + calming'],['#3B2F23','Black pepper','Helps turmeric work']],
+    ings:[['i-ginger','Ginger','Warm + waking'],['i-lemon','Lemon','Fresh + bright'],['i-turmeric','Turmeric','Golden + calming'],['i-pepper','Black pepper','Helps turmeric work']],
     how:['Shake well.','Drink in one go, every morning.','Keep the box in the fridge.'],
     know:'Strong taste. Pregnant, or on regular medicine? Ask your doctor first.'},
-  glow:{name:'GLOW',eyebrow:'7-day amla shot ritual',hash:'glow',price:1999,was:null,img:['hero_glow.webp','hero_glowbox.webp','gl_inside.webp','gl_ritual.webp','gl_how.webp','gl_who.webp','glow.webp'],mood:'love',
+  glow:{name:'GLOW',eyebrow:'7-day amla shot ritual',hash:'glow',price:1999,was:null,img:['hero_glow.webp','lp_glow_hand.webp','lp_glow_bed.webp','hero_glowbox.webp','gl_inside.webp','gl_ritual.webp','gl_how.webp','gl_who.webp','glow.webp'],mood:'love',
     sub:'Seven green shots of amla, cucumber, lemon, mint, curry leaf and ginger. Fresh and cool, for skin, hair and a calm stomach.',
     says:'Green, cool and a little sour. Amla is the hero here. Seven mornings and your skin will thank you.',
     opts:[{n:'1 box · 7 shots',s:'One week',q:1,p:1999},{n:'2 boxes · 14 shots',s:'Two weeks · the habit sticks',q:2,p:3699,was:3998,best:true},{n:'GLOW + RISE',s:'One of each · alternate mornings',q:1,p:3699,was:3998,combo:'rise'}],
-    ings:[['#9CCB3B','Amla','Vitamin C hero'],['#4F8F3A','Cucumber + mint','Cool + calm'],['#F6E27A','Lemon','Fresh + bright'],['#2E5E2A','Curry leaf','Deep green'],['i-ginger','Ginger','Warm finish']],
+    ings:[['i-amla','Amla','Vitamin C hero'],['i-cucumber','Cucumber','Cool + hydrating'],['i-mint','Mint','Calm + fresh'],['i-lemon','Lemon','Fresh + bright'],['i-curry','Curry leaf','Hair + digestion'],['i-ginger','Ginger','Warm finish']],
     how:['Shake well.','Drink in one go, every morning.','Keep the box in the fridge.'],
     know:'Fresh and sour. Pregnant, or on regular medicine? Ask your doctor first.'}
 };
@@ -1003,7 +1281,7 @@ function render(){
   const has=k=>cart.some(x=>x.k===k); const up=$('#upsell');
   const target=!has('rise')?'rise':(!has('glow')?'glow':(!has('vc')?'vc':null));
   if(cart.length&&target){up.hidden=false; $('#up-img').src=P[target].img[P[target].img.length-1]; $('#up-name').textContent='Add '+P[target].name+(target==='vc'?' daily blend':' 7-day ritual'); $('#up-sub').textContent=fmt(P[target].price-300)+' with this order (save Rs 300)'; up.dataset.k=target;} else up.hidden=true;
-  $('#freemsg').textContent=cart.length?'Pay nothing until the parcel is in your hands.':'Add a 7-day ritual and save Rs 300.';
+  $('#freemsg').textContent=cart.length?('Pay nothing until the parcel is in your hands.'+(startDay?' Day 1: '+startDay+'.':'')):'Add a 7-day ritual and save Rs 300.';
 }
 $('#items').addEventListener('click',e=>{
   const q=e.target.closest('[data-q]'); const x=e.target.closest('[data-x]');
@@ -1022,7 +1300,7 @@ render();
 /* ---------- product page ---------- */
 let cur=null, curOpt=0;
 function showProduct(k){
-  const p=P[k]; cur=k; curOpt=0;
+  const p=P[k]; cur=k; curOpt=Math.max(0,p.opts.findIndex(o=>o.best));
   $('#home-view').style.display='none'; $('#pdp').classList.add('show'); $('#stickybuy').classList.add('show');
   $('#pd-crumb').textContent=p.name; $('#pd-eyebrow').textContent=p.eyebrow; $('#pd-title').textContent=p.name; $('#pd-sub').textContent=p.sub;
   $('#pd-rating').textContent=k==='vc'?'4.9 · verified buyers':'New · first batches shipping now';
@@ -1032,17 +1310,64 @@ function showProduct(k){
   $('#pd-sunny').innerHTML=`<use href="#sunny-${p.mood}"/>`;
   $('#pd-says').textContent=p.says; setMood(pdface,p.mood,0);
   $('#pd-ings').innerHTML=p.ings.map(i=>`<li class="ing">${i[0][0]==='#'?`<span class="dot" style="background:${i[0]}"></span>`:`<svg><use href="#${i[0]}"/></svg>`}<div>${i[1]}<small>${i[2]}</small></div></li>`).join('');
-  $('#pd-how').innerHTML=p.how.map(h=>`<li>${h}</li>`).join(''); $('#pd-know').textContent=p.know;
+  $('#pd-how').innerHTML=p.how.map(h=>`<li>${h}</li>`).join(''); $('#pd-know').textContent=p.know; $('#pd-pic').src={vc:'ls_garlic.webp',rise:'ls_ginger.webp',glow:'ls_amla.webp'}[k]; $('#pd-piccap').textContent={vc:'Garlic from Punjab farms',rise:'Ginger, dug the week we blend',glow:'Amla, picked ripe'}[k];
   $('#pd-revtitle').textContent=k==='vc'?'What customers say':'First batches are shipping now';
   $('#pd-rgrid').innerHTML=k==='vc'?REVIEWS.map(revHTML).join(''):`<div class="rev" style="grid-column:1/-1;flex-direction:row;align-items:center;gap:18px"><svg style="width:72px;height:72px;flex:none"><use href="#sunny-wink"/></svg><p>Reviews for ${p.name} will appear here as the first customers finish their seven mornings. Vessel Clean, our daily blend, is rated 4.9 by verified buyers.</p></div>`;
-  $('#pd-opts').innerHTML=p.opts.map((o,i)=>`<button class="opt ${i===0?'on':''}" data-o="${i}">${o.best?'<span class="best">BEST VALUE</span>':''}<span class="rad"></span><span><b>${o.n}</b><small>${o.s}</small></span><span class="p">${fmt(o.p)}${o.was?`<s>${fmt(o.was)}</s>`:''}</span></button>`).join('');
-  paintPrice(); scrollTo({top:0,behavior:'instant'});
+  $('#pd-opts').innerHTML=p.opts.map((o,i)=>`<button class="opt ${i===curOpt?'on':''}" data-o="${i}">${o.best?'<span class="best">BEST VALUE</span>':''}<span class="rad"></span><span><b>${o.n}</b><small>${o.s}</small></span><span class="p">${fmt(o.p)}${o.was?`<s>${fmt(o.was)}</s>`:''}</span></button>`).join('');
+  paintPrice(); paintCRO(k); scrollTo({top:0,behavior:'instant'});
 }
 function paintPrice(){const o=P[cur].opts[curOpt]; $('#pd-price').textContent=fmt(o.p); $('#sb-price').textContent=fmt(o.p); $('#sb-name').textContent=P[cur].name+' · '+o.n+' · cash on delivery';
   const was=o.was||(curOpt===0?P[cur].was:null); $('#pd-was').textContent=was?fmt(was):''; $('#pd-save').textContent=was?'SAVE '+fmt(was-o.p):''; $('#pd-save').style.display=was?'':'none';}
-$('#pd-opts').addEventListener('click',e=>{const b=e.target.closest('.opt'); if(!b) return; curOpt=+b.dataset.o; $$('.opt').forEach(x=>x.classList.toggle('on',x===b)); paintPrice(); setMood(pdface,curOpt?'laugh':P[cur].mood,0);});
+$('#pd-opts').addEventListener('click',e=>{const b=e.target.closest('.opt'); if(!b) return; curOpt=+b.dataset.o; $$('.opt').forEach(x=>x.classList.toggle('on',x===b)); paintPrice(); paintCRO(cur); setMood(pdface,curOpt?'laugh':P[cur].mood,0);});
 $('#pd-thumbs').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; $$('#pd-thumbs button').forEach(x=>x.classList.toggle('on',x===b)); const src=P[cur].img[+b.dataset.i]; $('#pd-img').src=src; $('#pd-img').classList.toggle('render',isRender(src));});
 const addCur=()=>add(cur,1,P[cur].opts[curOpt]);
+/* ---------- CRO layer ---------- */
+const CRO={
+ vc:{outcome:'Lighter after meals in week one. Steadier energy by week three. One spoon, thirty seconds, every morning.',
+     perday:(p,q)=>`That is <b>${fmt(Math.round(p/(30*q)))} a morning</b>, less than a cup of chai, for ${30*q} mornings.`,
+     stack:[['Vessel Clean, 30 servings','Rs 2,999',false],['Sunny\'s 30-morning plan on WhatsApp','Rs 500',true],['Free delivery anywhere in Pakistan','Rs 250',true],['48-hour damage replacement','Rs 1,799',true],['Priority WhatsApp support, 7 days','Rs 300',true]],
+     mornings:[['Day 1','The first spoon','Warm, tangy, a little sweet. You wait for the bitter hit. It never comes.'],['Day 7','Lunch feels lighter','The heavy, bloated feeling after food is quieter. You notice because it is missing.'],['Day 21','The afternoon dip shrinks','Fewer 4pm crashes. Fewer reasons to reach for a third cup of tea.'],['Day 30','It is just what you do','The bottle is empty. The habit is not. Most people reorder here.']],
+     cost:['Another month of heavy lunches and 4pm slumps.','Another winter of catching whatever is going round the office.','Rs 60 a day on tea and snacks to feel what one spoon gives you.','The habit you keep meaning to start, still not started.'],
+     costlead:'Rs 1,799 sounds like a decision. Rs 60 a morning does not. Here is what the next 30 days cost if nothing changes.',
+     obj:[['Is it bitter? I hate bitter health drinks.','No. Raw honey rounds off the garlic and vinegar. In lukewarm water it tastes warm and tangy. Most first-timers say "oh, that is fine".'],['Will I actually remember to take it?','Keep it in the fridge door next to the milk. One tablespoon before breakfast. Sunny also sends a 30-morning plan on WhatsApp if you want the nudge.'],['Is it safe to take every day?','Four kitchen ingredients, measured so one spoon sits easily. If you are pregnant, diabetic, or on blood-thinning or regular medicine, ask your doctor first.'],['What if it arrives broken?','Send a photo within 48 hours and a fresh bottle ships free. You have not paid anything yet anyway, it is cash on delivery.'],['Why not just make it at home?','You can. It takes an hour of peeling, a week of soaking, and it still tastes like garlic water. Ours is balanced, fresh and in your fridge in 2 to 4 days.']],
+     final:['Thirty mornings from now, you will know.','Order tonight, pay the rider, and Day 1 starts when the doorbell rings. The only thing you risk is another month of the same mornings.']},
+ rise:{outcome:'Wake up without the second cup of tea. Seven ginger shots, seven mornings, one habit that finally sticks.',
+     perday:(p,q)=>`That is <b>${fmt(Math.round(p/(7*q)))} a morning</b> for ${7*q} mornings that start on purpose.`,
+     stack:[['RISE box, 7 numbered shots','Rs 2,499',false],['Hidden message under every bottle','Rs 0',true],['Free delivery anywhere in Pakistan','Rs 250',true],['48-hour damage replacement','Rs 1,999',true],['#7DayRise finisher reward','Rs 300',true]],
+     mornings:[['Day 1','The shot that wakes you','Strong, warm, three seconds. You read the note under the bottle. You smile.'],['Day 3','The "oh" morning','You reach for tea out of habit and realise you do not need it yet.'],['Day 5','Five in a row','You have not done anything five days in a row this year. The tray is proof.'],['Day 7','Seven sunrises','Empty tray, full streak. You post it. Then you order the next box.']],
+     cost:['Another week of snooze, tea, snooze.','Another Monday that starts at 11am.','The gym plan that never survives the first morning.','Rs 1,999 of ginger shots at a cafe would buy you four, not seven.'],
+     costlead:'The box is a week of mornings decided in advance. Here is what the same week costs when you leave it to chance.',
+     obj:[['How strong is it?','Strong. It is ginger, lemon, turmeric and black pepper, in one go. It is meant to wake you up, not to sip.'],['Do I have to do all seven in a row?','That is the point. One box, seven consecutive mornings, a hidden message under each bottle to keep you honest. Keep the box in the fridge.'],['Can I take it with Vessel Clean?','Yes. RISE first thing, Vessel Clean with breakfast. Most of our regulars do both.'],['What if it arrives broken?','Photo within 48 hours, replacement ships free. You pay cash on delivery, so nothing is at risk.'],['Is it safe?','Food, not medicine. Pregnant, on blood thinners or regular medicine, or with gallstones or reflux? Ask your doctor first.']],
+     final:['Seven sunrises from now, you will know.','Order tonight, pay the rider, and Day 1 starts when the doorbell rings. The only thing you risk is another week of the same mornings.']},
+ glow:{outcome:'Skin that looks like you slept eight hours. Seven green amla shots, seven mornings, one visible difference.',
+     perday:(p,q)=>`That is <b>${fmt(Math.round(p/(7*q)))} a morning</b> for ${7*q} mornings your skin will notice.`,
+     stack:[['GLOW box, 7 numbered shots','Rs 2,499',false],['Hidden message under every bottle','Rs 0',true],['Free delivery anywhere in Pakistan','Rs 250',true],['48-hour damage replacement','Rs 1,999',true],['#7DayGlow finisher reward','Rs 300',true]],
+     mornings:[['Day 1','Cool, green, sour','Amla hits first, mint cools it. Three seconds. Note under the bottle.'],['Day 3','Calmer stomach','Cucumber and mint doing their quiet work. Mornings feel lighter.'],['Day 5','You check the mirror','Not because we told you to. Because something looks a little brighter.'],['Day 7','One glow','Empty tray, full streak. Post it, then alternate with RISE.']],
+     cost:['Another month of "you look tired" from people who mean well.','Another Rs 3,000 serum that sits on the skin instead of feeding it.','The vitamin C you keep meaning to take, still in the drawer.','Rs 1,999 of amla shots at a juice bar would buy you three, not seven.'],
+     costlead:'Skin is built from the inside, one morning at a time. Here is what the same week costs when you leave it to a cream.',
+     obj:[['What does it taste like?','Fresh and sour, like a green apple with mint. One go, then a sip of water if you like.'],['Will it really help my skin?','Amla is one of the richest natural sources of vitamin C, which the skin uses to build collagen. Seven mornings is where it starts, not where it ends.'],['Can I take it with RISE?','Yes. GLOW one week, RISE the next, or alternate mornings. Most of our regulars do both.'],['What if it arrives broken?','Photo within 48 hours, replacement ships free. You pay cash on delivery, so nothing is at risk.'],['Is it safe?','Food, not medicine. Pregnant, on blood thinners or regular medicine, or with ulcers or reflux? Ask your doctor first.']],
+     final:['Seven mornings from now, you will know.','Order tonight, pay the rider, and Day 1 starts when the doorbell rings. The only thing you risk is another week of the same mornings.']}
+};
+/* weekly batch cut-off: Thursday 23:59 Pakistan time */
+function nextCutoff(){ const now=new Date(); const pk=new Date(now.toLocaleString('en-US',{timeZone:'Asia/Karachi'})); const d=new Date(pk); const add=(4-pk.getDay()+7)%7; d.setDate(pk.getDate()+add); d.setHours(23,59,59,0); if(d<=pk) d.setDate(d.getDate()+7); return d-pk; }
+function fmtCd(ms){ const s=Math.max(0,Math.floor(ms/1000)); const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60; return (d?d+'d ':'')+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m '+String(sec).padStart(2,'0')+'s'; }
+setInterval(()=>{ const t=fmtCd(nextCutoff()); const a=$('#batch-cd'); if(a) a.textContent=t; const b=$('#sb-cd'); if(b) b.textContent='Batch closes in '+t; const c=$('#final-cd'); if(c) c.textContent='This week\'s batch closes in '+t; },1000);
+const DAYN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']; let startDay=null;
+function paintStart(){ const el=$('#startdays'); if(!el) return; el.innerHTML=DAYN.map(d=>`<button data-d="${d}" class="${startDay===d?'on':''}">${d}</button>`).join(''); $('#startnote').textContent=startDay?`Day 1 is ${ {Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday',Sun:'Sunday'}[startDay]}. Sunny will write it on your parcel.`:'Choose the morning you start. We will note it on your parcel.'; }
+$('#startdays').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; startDay=b.dataset.d; paintStart(); setMood(pdface,'laugh',1200); try{localStorage.setItem('hh-start',startDay);}catch(x){} });
+try{ startDay=localStorage.getItem('hh-start'); }catch(x){}
+function paintCRO(k){ const c=CRO[k]; const o=P[k].opts[curOpt]; const q=o.combo?1:(o.q||1);
+  $('#pd-outcome').textContent=c.outcome; $('#pd-perday').innerHTML=c.perday(o.p,q);
+  const stack=c.stack.map(([n,v,inc],i)=>`<li class="${inc?'inc':''}"><span>${n}${q>1&&i===0?' × '+q:''}</span><span>${inc?'Included':(i===0?fmt(parseInt(v.replace(/\D/g,''))*q):v)}</span></li>`).join('');
+  $('#pd-stack').innerHTML=stack; const tot=c.stack.reduce((a,[n,v,inc],i)=>a+parseInt(v.replace(/\D/g,''))*(i===0?q:1),0); $('#stack-was').textContent=fmt(tot); $('#stack-price').textContent=fmt(o.p);
+  $('#m-lead').textContent={vc:'Nobody feels different on Day 1. Here is what our regulars tell us actually happens, in order.',rise:'Seven shots, seven mornings. Here is how the week usually goes.',glow:'Seven shots, seven mornings. Here is how the week usually goes.'}[k];
+  $('#m-grid').innerHTML=c.mornings.map(([d,t,p])=>`<div><small>${d}</small><b>${t}</b><p>${p}</p></div>`).join('');
+  $('#cost-lead').textContent=c.costlead; $('#cost-list').innerHTML=c.cost.map((t,i)=>`<li><i>${i+1}</i><span>${t}</span></li>`).join(''); $('#cost-pic').src={vc:'ls_kitchenwoman.webp',rise:'ls_rooftop.webp',glow:'ls_family.webp'}[k];
+  $('#obj-list').innerHTML=c.obj.map(([q_,a_])=>`<details><summary>${q_}</summary><p>${a_}</p></details>`).join('');
+  $('#final-title').textContent=c.final[0]; $('#final-lead').textContent=c.final[1]; paintStart(); }
+$('#cost-cta').onclick=()=>{ scrollTo({top:0,behavior:'smooth'}); setTimeout(()=>addCur(),400); };
+$('#final-cta').onclick=()=>addCur();
+
 $('#pd-add').onclick=addCur; $('#sb-add').onclick=addCur; $('#pd-buy').onclick=()=>{addCur();};
 function showHome(){cur=null; $('#home-view').style.display=''; $('#pdp').classList.remove('show'); $('#stickybuy').classList.remove('show');}
 
