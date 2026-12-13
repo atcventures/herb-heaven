@@ -260,11 +260,11 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,246,218,.14);padding
 .thumbs button.on{box-shadow:inset 0 0 0 3px var(--fg)}
 .thumbs img{width:100%;height:100%;object-fit:cover}.thumbs img.render{object-fit:contain;padding:6px}
 .buy h1{font-size:clamp(40px,5vw,66px)}
-.buy .sub{font-size:19px;color:var(--fg-2);margin-top:12px;max-width:44ch}
+.buy .sub{font-size:17px;color:var(--fg-2);margin-top:16px;max-width:44ch}
 .buy .rating{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:700;font-size:15px}
-.buy .pricebox{margin-top:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.buy .pricebox{margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .buy .pricebox .price{font-size:40px}
-.opts{display:grid;gap:10px;margin-top:22px}
+.opts{display:grid;gap:10px;margin-top:14px}
 .opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);cursor:pointer;text-align:left;position:relative;transition:all .18s}
 .opt:hover{box-shadow:inset 0 0 0 2px var(--fg)}
 .opt.on{box-shadow:inset 0 0 0 3px var(--ink);background:color-mix(in srgb,var(--yellow) 22%,var(--card))}
@@ -275,7 +275,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,246,218,.14);padding
 .opt .p{text-align:right;font-weight:900;font-family:var(--display);font-size:20px;font-variant-numeric:tabular-nums}
 .opt .p s{display:block;color:var(--fg-2);font-size:13px;font-family:var(--sans);font-weight:600}
 .opt .best{position:absolute;right:14px;top:-11px;background:var(--mint);color:#fff;font-size:11px;font-weight:900;letter-spacing:.1em;padding:4px 10px;border-radius:999px}
-.buy .actions{display:grid;gap:10px;margin-top:22px}
+.buy .actions{display:grid;gap:10px;margin-top:14px}
 .buy .actions .btn{width:100%}
 .trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
 .trust div{background:var(--card);border-radius:16px;padding:12px;font-size:13px;font-weight:700;text-align:center;display:grid;gap:6px;justify-items:center;box-shadow:var(--shadow)}
@@ -298,7 +298,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,246,218,.14);padding
 .stickybuy .price{color:var(--yellow);font-size:22px}
 .stickybuy small{display:block;font-size:12px;color:#A89E88;font-weight:700}
 .stickybuy .btn{padding:14px 22px}
-@media (max-width:900px){.pdp .top{grid-template-columns:1fr}.gallery{position:static}.pdp .info .wrap{grid-template-columns:1fr}.stickybuy{display:flex}}
+@media (max-width:900px){.pdp .top{grid-template-columns:1fr;gap:18px;padding-block:14px 50px}.gallery{position:static}.gallery .main{aspect-ratio:5/4}.thumbs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.thumbs button{flex:none;width:56px;height:56px}.buy h1{font-size:34px}.crumb{padding-top:12px}.pdp .info .wrap{grid-template-columns:1fr}.stickybuy{display:flex}}
 .crumb{padding-top:22px;font-size:14px;font-weight:700;color:var(--fg-2)}
 .crumb a{text-decoration:none}
 .crumb a:hover{color:var(--fg)}
@@ -1008,14 +1008,10 @@ footer p{color:#D7E6DB!important}
       <div class="buy">
         <p class="eyebrow" id="pd-eyebrow">Daily wellness blend</p>
         <h1 id="pd-title">Vessel Clean</h1>
-        <p class="sub" id="pd-sub"></p>
-        <p class="outcome" id="pd-outcome"></p>
         <div class="rating"><span class="stars">★★★★★</span><span id="pd-rating">4.9 · verified buyers</span></div>
-        <div class="batch"><span class="dot"></span><div><b id="batch-title">This week's batch closes in <span class="cd" id="batch-cd">--</span></b><small id="batch-sub">Blended fresh Friday, at your door by the weekend. Order after the cut-off and you wait for next week's batch.</small></div></div>
         <div class="pricebox"><span class="price" id="pd-price">Rs 1,799</span><span class="was" id="pd-was"></span><span class="save" id="pd-save"></span></div>
         <div class="opts" id="pd-opts"></div>
         <p class="perday" id="pd-perday"></p>
-        <div class="startday"><div class="lab">Pick your Day 1</div><div class="days7" id="startdays"></div><div class="note" id="startnote">Choose the morning you start. We will note it on your parcel.</div></div>
         <div class="actions">
           <button class="btn lg" id="pd-add">Add to cart</button>
           <button class="btn lg sun" id="pd-buy">Buy now · cash on delivery</button>
@@ -1025,6 +1021,11 @@ footer p{color:#D7E6DB!important}
           <div><svg><use href="#p-bolt"/></svg>Free delivery 2–4 days</div>
           <div><svg><use href="#p-heart"/></svg>48h free replacement</div>
         </div>
+        <div class="batch"><span class="dot"></span><div><b id="batch-title">This week's batch closes in <span class="cd" id="batch-cd">--</span></b><small id="batch-sub">Blended fresh Friday, at your door by the weekend. Order after the cut-off and you wait for next week's batch.</small></div></div>
+        <p class="outcome" id="pd-outcome"></p>
+        <p class="sub" id="pd-sub"></p>
+        <div class="startday"><div class="lab">Pick your Day 1</div><div class="days7" id="startdays"></div><div class="note" id="startnote">Choose the morning you start. We will note it on your parcel.</div></div>
+
         <div class="stack"><h4>Everything in the box</h4><ul id="pd-stack"></ul><div class="tot"><span>Total value</span><span><s id="stack-was"></s><span class="price" id="stack-price"></span></span></div></div>
         <div class="guar"><svg><use href="#sunny-love"/></svg><div><b>Zero-risk promise</b><p>You pay nothing until the parcel is in your hands. Arrived damaged? Photo within 48 hours, free replacement, no questions. If it is not the easiest health habit you have ever kept, Sunny wants to hear why.</p></div></div>
         <div class="sunnysays"><svg class="mini live" id="pd-face" viewBox="-14 -14 148 148" aria-hidden="true"></svg><div class="bubble" id="pd-says"></div></div>
