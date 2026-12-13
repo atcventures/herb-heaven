@@ -590,6 +590,57 @@ footer p{color:#D7E6DB!important}
 .finalcta p{max-width:48ch;font-weight:600;color:#3E3410}
 .finalcta .btn{min-width:260px}
 .stickybuy .cd{font-size:11px;color:var(--mint);font-weight:900;letter-spacing:.06em}
+
+/* ---------- calm pass ---------- */
+.buy h1{font-size:clamp(36px,4.2vw,56px)}
+.buy .sub{font-size:16px;color:var(--fg-2);margin-top:10px;max-width:46ch;font-weight:500;line-height:1.6}
+.outcome{margin-top:18px;font-size:clamp(18px,1.7vw,21px);font-weight:600;color:var(--fg);font-variation-settings:'SOFT' 100,'opsz' 72;max-width:40ch}
+.buy .rating{font-weight:600;font-size:14px;color:var(--fg-2)}
+.opt{box-shadow:inset 0 0 0 1.5px var(--line)}
+.opt b{font-weight:700;font-size:16px}
+.opt small{font-weight:500}
+.opt .p{font-weight:800;font-size:18px}
+.opt .p s{font-weight:500}
+.perday{margin-top:12px;font-size:14px;font-weight:500;color:var(--fg-2)}
+.perday b{font-weight:700}
+.trust{margin-top:22px;gap:0;grid-template-columns:1fr;background:transparent}
+.trust div{background:transparent;box-shadow:none;padding:6px 0;display:flex;align-items:center;gap:10px;text-align:left;font-weight:500;font-size:14px;color:var(--fg-2);justify-items:start}
+.trust svg{width:20px;height:20px}
+.batchline{margin-top:22px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--fg-2)}
+.batchline .dot{width:9px;height:9px;border-radius:50%;background:var(--mint);flex:none;animation:pulse 1.6s infinite}
+.batchline b{font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums}
+.fold{margin-top:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fold summary{font-size:15px;font-weight:700;padding:14px 0}
+.fold summary::after{font-size:22px}
+.fold ul{list-style:none;padding:0 0 6px;margin:0;display:grid;gap:7px}
+.fold li{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:500;color:var(--fg-2)}
+.fold li span:last-child{font-weight:600;white-space:nowrap}
+.fold li.inc span:last-child{color:var(--mint)}
+.fold .tot{padding:12px 0 16px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.fold .tot s{color:var(--fg-2);font-weight:500;margin-right:8px}
+.fold .tot .price{font-size:22px;color:var(--deep)}
+.guar{margin-top:22px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);padding:12px 14px;border-radius:16px}
+.guar svg{width:48px;height:48px}
+.guar b{font-size:16px;font-family:var(--sans);font-weight:700}
+.guar p{font-size:13.5px;font-weight:500;color:var(--fg-2)}
+.sunnysays{margin-top:22px}
+.sunnysays .bubble{font-weight:500;font-size:14.5px}
+.startday{margin:12px 20px 0}
+.startday .lab{font-size:12px}
+.startday button{font-weight:700;font-size:12.5px;padding:8px 11px}
+.startday .note{font-weight:500}
+.mgrid b{font-size:20px}
+.mgrid small{font-weight:800}
+.mornings .lead,.cost .lead{font-weight:400}
+.cost li{font-weight:500;font-size:15px}
+.cost li i{font-weight:800}
+.finalcta p{font-weight:500}
+.pdp .info{padding-block:48px}
+.pdp .info ol,.pdp .info li.ing small{font-weight:500}
+.pdp .info li.ing{font-weight:600}
+summary{font-weight:700;font-size:17px}
+.eyebrow{font-weight:700}
+.stickybuy .cd{display:none}
 </style>
 
 <svg class="hidden-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -1021,13 +1072,12 @@ footer p{color:#D7E6DB!important}
           <div><svg><use href="#p-bolt"/></svg>Free delivery 2–4 days</div>
           <div><svg><use href="#p-heart"/></svg>48h free replacement</div>
         </div>
-        <div class="batch"><span class="dot"></span><div><b id="batch-title">This week's batch closes in <span class="cd" id="batch-cd">--</span></b><small id="batch-sub">Blended fresh Friday, at your door by the weekend. Order after the cut-off and you wait for next week's batch.</small></div></div>
         <p class="outcome" id="pd-outcome"></p>
         <p class="sub" id="pd-sub"></p>
-        <div class="startday"><div class="lab">Pick your Day 1</div><div class="days7" id="startdays"></div><div class="note" id="startnote">Choose the morning you start. We will note it on your parcel.</div></div>
+        <p class="batchline"><span class="dot"></span>Blended fresh every Friday. This week's batch closes in <b id="batch-cd">--</b>.</p>
+        <details class="fold"><summary>What's included</summary><ul id="pd-stack"></ul><div class="tot"><span>Total value</span><span><s id="stack-was"></s><span class="price" id="stack-price"></span></span></div></details>
 
-        <div class="stack"><h4>Everything in the box</h4><ul id="pd-stack"></ul><div class="tot"><span>Total value</span><span><s id="stack-was"></s><span class="price" id="stack-price"></span></span></div></div>
-        <div class="guar"><svg><use href="#sunny-love"/></svg><div><b>Zero-risk promise</b><p>You pay nothing until the parcel is in your hands. Arrived damaged? Photo within 48 hours, free replacement, no questions. If it is not the easiest health habit you have ever kept, Sunny wants to hear why.</p></div></div>
+        <div class="guar"><svg><use href="#sunny-love"/></svg><div><b>Zero-risk promise</b><p>Pay nothing until it is in your hands. Damaged on arrival? Free replacement within 48 hours.</p></div></div>
         <div class="sunnysays"><svg class="mini live" id="pd-face" viewBox="-14 -14 148 148" aria-hidden="true"></svg><div class="bubble" id="pd-says"></div></div>
       </div>
     </div>
@@ -1085,6 +1135,7 @@ footer p{color:#D7E6DB!important}
 <aside class="drawer" id="drawer" aria-label="Cart">
   <div class="dh"><h3>Your cart</h3><button class="btn ghost" id="closecart" style="padding:10px 16px;font-size:14px">Close</button></div>
   <div class="free" id="freebar">Free delivery on every order. <span id="freemsg">Add a 7-day ritual and save Rs 300.</span><div class="bar"><i id="freefill" style="width:100%"></i></div></div>
+  <div class="startday" id="startday-wrap"><div class="lab">Pick your Day 1</div><div class="days7" id="startdays"></div><div class="note" id="startnote">Choose the morning you start. We will note it on your parcel.</div></div>
   <div class="upsell" id="upsell" hidden><img id="up-img" src="rise.webp" alt=""><div><b id="up-name">Add RISE 7-day ritual</b><small id="up-sub">Rs 1,699 with this order (save Rs 300)</small></div><button id="up-add">Add</button></div>
   <div class="items" id="items"></div>
   <div class="df">
@@ -1291,7 +1342,7 @@ $('#items').addEventListener('click',e=>{
   if(q||x){save(); render();}
 });
 $('#up-add').addEventListener('click',()=>{const k=$('#upsell').dataset.k; cart.push({k,n:P[k].name+' · bundle price',q:1,unit:P[k].price-300,img:P[k].img[P[k].img.length-1],opt:'up'}); save(); render(); bump(); setMood(buddy,'laugh',1500); say('Smart. Rs 300 saved.');});
-function openCart(){$('#drawer').classList.add('show');$('#scrim').classList.add('show');}
+function openCart(){$('#drawer').classList.add('show');$('#scrim').classList.add('show'); paintStart();}
 function closeCart(){$('#drawer').classList.remove('show');$('#scrim').classList.remove('show');}
 $('#cartbtn').onclick=openCart; $('#closecart').onclick=closeCart; $('#scrim').onclick=closeCart;
 $('#checkout').onclick=()=>{ if(!cart.length){toast('Your cart is empty.');return;} toast('On the live store this opens the Shopify checkout.'); confetti($('#checkout').getBoundingClientRect()); setMood(buddy,'laugh',2000); say('See you at the door.'); };
