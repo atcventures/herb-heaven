@@ -643,9 +643,10 @@ summary{font-weight:700;font-size:17px}
 .stickybuy .cd{display:none}
 /* moment: full-bleed lifestyle photo after hero */
 .moment{position:relative;min-height:min(680px,78vw);display:grid;align-items:end;overflow:hidden;background:var(--deep)}
-.moment img{position:absolute;top:0;bottom:0;left:-4%;width:116%;max-width:none;height:100%;object-fit:cover;object-position:50% 38%}
-.moment::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(31,26,18,.42) 0%,rgba(31,26,18,.12) 45%,rgba(31,26,18,0) 70%)}
-.moment .wrap{position:relative;z-index:1;width:100%;padding-block:44px;display:flex;justify-content:flex-start}
+.moment img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 38%}
+.moment::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(31,26,18,.35) 0%,rgba(31,26,18,.08) 40%,rgba(31,26,18,0) 60%)}
+.moment .wrap{position:relative;z-index:1;width:100%;padding-block:44px;display:flex;justify-content:flex-end}
+@media (max-width:1100px){.momentcard{max-width:300px}}
 .momentcard{max-width:350px;background:rgba(255,246,218,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:22px;padding:30px 30px 28px;box-shadow:0 24px 60px -30px rgba(31,26,18,.5)}
 .momentcard .eyebrow{color:var(--deep)}
 .momentcard h2{font-size:clamp(26px,2.6vw,34px);line-height:1.08;margin-top:10px;color:var(--ink);font-weight:600}
@@ -653,7 +654,7 @@ summary{font-weight:700;font-size:17px}
 .momentcard .btn{margin-top:20px;padding:14px 22px;font-size:15px}
 @media (max-width:760px){
   .moment{min-height:0;display:block;background:var(--sand)}
-  .moment img{position:relative;left:0;width:100%;aspect-ratio:4/5;height:auto;object-position:48% 40%}
+  .moment img{position:relative;aspect-ratio:4/5;height:auto;object-position:46% 40%}
   .moment::after{display:none}
   .moment .wrap{padding-block:0;margin-top:-72px;padding-bottom:28px}
   .momentcard{max-width:none;padding:24px 22px 22px}
@@ -799,6 +800,18 @@ summary{font-weight:700;font-size:17px}
 
 <!-- ===================== HOME ===================== -->
 <main id="home-view">
+<section class="moment" id="moment" aria-label="A Herb Heaven morning">
+  <img src="ls_woman.webp" alt="A woman holding a bottle of Vessel Clean in a sunlit orchard" width="2000" height="1342" loading="eager" fetchpriority="high">
+  <div class="wrap">
+    <div class="momentcard">
+      <p class="eyebrow">Made from the ground up</p>
+      <h2>Grown in the orchard. Poured in your kitchen.</h2>
+      <p>One honest bottle, four real ingredients, and a morning that finally feels like yours.</p>
+      <a class="btn" href="#vessel-clean" data-nav="vessel-clean">Meet Vessel Clean</a>
+    </div>
+  </div>
+</section>
+
 <section class="hero" id="hero">
   <div class="wrap">
     <div>
@@ -825,18 +838,6 @@ summary{font-weight:700;font-size:17px}
     </div>
   </div>
   <div class="scrollhint">SCROLL</div>
-</section>
-
-<section class="moment" id="moment" aria-label="A Herb Heaven morning">
-  <img src="ls_woman.webp" alt="A woman holding a bottle of Vessel Clean in a sunlit orchard" width="2000" height="1342" loading="eager" fetchpriority="high">
-  <div class="wrap">
-    <div class="momentcard">
-      <p class="eyebrow">Made from the ground up</p>
-      <h2>Grown in the orchard. Poured in your kitchen.</h2>
-      <p>One honest bottle, four real ingredients, and a morning that finally feels like yours.</p>
-      <a class="btn" href="#vessel-clean" data-nav="vessel-clean">Meet Vessel Clean</a>
-    </div>
-  </div>
 </section>
 
 <section class="mood band" id="mood">
